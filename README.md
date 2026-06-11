@@ -1,5 +1,22 @@
 # auth-a2a-agent-network-ui
 
+## Professional Context and IP Notice
+
+This prototype is a reference design built to demonstrate the type of
+work I do as an AI architect in healthcare and enterprise contexts. It
+does not contain proprietary information, client data, trade secrets,
+internal systems knowledge, or confidential materials from any current
+or former employer or their clients. All data is synthetic, all
+architecture patterns are based on publicly available technologies and
+standards, and all code was written independently on personal equipment
+outside of employment obligations.
+
+The scenarios and domain context (prior authorization, denial
+management, payer operations) reflect publicly understood healthcare
+industry problems, not any specific client engagement or internal system.
+
+---
+
 The real-time Review UI for [`auth-a2a-agent-network`](https://github.com/paullopez-ai/auth-a2a-agent-network) — two AI agents negotiating a prior-authorization decision over the Google A2A protocol.
 
 This Next.js app visualizes the A2A message exchange between the **Provider Agent** (port 4001) and the **Payer Agent** (port 4002) as it happens, and surfaces the **HumanReviewNode** intercept panel when the Payer pipeline needs a human decision (Scenario 3).
