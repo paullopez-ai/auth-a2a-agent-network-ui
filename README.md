@@ -76,7 +76,7 @@ bun install        # if not already installed by the bootstrap
 bun dev            # http://localhost:3000
 ```
 
-Open the dashboard, confirm both agents show **Online**, and launch **Scenario 2 — Denial with Appeal** (the primary interview scenario) to watch a task negotiate across `submitted → working → input-required → completed` live in the Task Stream. Launch **Scenario 3** to trigger the Human Review Panel.
+Open the dashboard, confirm both agents show **Online**, and launch **Scenario 2 — Denial with Appeal** (the primary demo scenario) to watch a task negotiate across `submitted → working → input-required → completed` live in the Task Stream. Launch **Scenario 3** to trigger the Human Review Panel.
 
 ### Configuration
 
