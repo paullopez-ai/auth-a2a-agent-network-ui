@@ -57,7 +57,7 @@ export async function POST(
           {
             kind: "data",
             data: {
-              type: "human-review-decision",
+              kind: "human-decision",
               decision: body.decision,
               note: body.note ?? null,
               reviewedAt: new Date().toISOString(),

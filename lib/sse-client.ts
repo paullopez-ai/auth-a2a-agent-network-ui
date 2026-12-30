@@ -20,6 +20,7 @@ export interface TaskStream {
   tasks: UiTask[];
   status: StreamStatus;
   agentErrors: Partial<Record<AgentId, string>>;
+  clear: () => void;
 }
 
 export function useTaskStream(): TaskStream {
@@ -99,5 +100,6 @@ export function useTaskStream(): TaskStream {
     tasks: [...tasks.values()].sort((a, b) => b.updatedAt - a.updatedAt),
     status,
     agentErrors,
+    clear: () => setTasks(new Map()),
   };
 }

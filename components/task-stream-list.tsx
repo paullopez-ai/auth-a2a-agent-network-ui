@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -7,7 +8,9 @@ import {
   WifiDisconnected01Icon,
   AlertCircleIcon,
   InboxIcon,
+  Delete02Icon,
 } from "@hugeicons/core-free-icons";
+import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { TaskCard } from "@/components/task-card";
 import { cn } from "@/lib/utils";
@@ -17,7 +20,8 @@ import { useTaskStream } from "@/lib/sse-client";
 // AnimatePresence. Stream and per-agent connection problems are shown inline so
 // outages are never silent.
 export function TaskStreamList() {
-  const { tasks, status, agentErrors } = useTaskStream();
+  const router = useRouter();
+  const { tasks, status, agentErrors, clear } = useTaskStream();
   const errors = Object.entries(agentErrors);
 
   return (
@@ -37,7 +41,18 @@ export function TaskStreamList() {
               ? "Connecting to relay…"
               : "Relay disconnected"}
         </span>
-        <span className="ml-auto text-muted-foreground">{tasks.length} tasks</span>
+        <span className="text-muted-foreground">{tasks.length} tasks</span>
+        {tasks.length > 0 && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="ml-auto h-6 gap-1 px-2 text-xs text-muted-foreground"
+            onClick={() => { clear(); router.push("/"); }}
+          >
+            <HugeiconsIcon icon={Delete02Icon} className="h-3 w-3" />
+            Clear
+          </Button>
+        )}
       </div>
 
       {errors.length > 0 ? (
